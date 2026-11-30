@@ -1,0 +1,10 @@
+.env
+certs/
+*.pem
+*.key
+*.tfstate*
+.terraform/
+*.zip
+mosquitto/passwd
+__pycache__/
+.venv/
