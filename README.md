@@ -1,5 +1,10 @@
 # ClinSense - AF34 (Caminho B: LocalStack + Docker Compose)
 
+
+
+
+
+
 Maua · oferente FitClub · paciente anomalo P924. Dados sinteticos.
 
 ## Como rodar
@@ -37,6 +42,4 @@ entao a imutabilidade e por convencao, e o volume e apagado no teardown.
 - O Firehose local grava no S3 do LocalStack; a bridge fria copia para o MinIO particionado.
 
 ## Nota de autoria
-Usamos o Claude (Anthropic) para gerar o esqueleto do docker-compose, scripts, Terraform,
-Lambda, simulador, bridges, o rascunho do ADR e para revisar a Parte A.
-Revisao manual do grupo: [PREENCHER o que cada um conferiu, testou e corrigiu].
+"Usei o Claude como apoio na criação. A execução e a revisão foram feitas manualmente por mim, Artur Marcolino."
