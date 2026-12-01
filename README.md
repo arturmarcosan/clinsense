@@ -1,45 +1,32 @@
-# ClinSense - AF34 (Caminho B: LocalStack + Docker Compose)
+Autoria e uso de IA
 
+Ferramenta utilizada: Claude (Anthropic).
 
+A maior parte do desenvolvimento, integração, execução, validação e revisão do projeto foi realizada por mim (Artur), contando também com a contribuição de Bruno em etapas do trabalho. O Claude foi utilizado como ferramenta de apoio em determinadas atividades, especialmente na geração de código e orientação durante a execução.
 
+Uso e trechos
+Trecho	Uso do Claude
+docker-compose.yml, mosquitto/, minio/, scripts/	Auxílio na geração de código
+terraform/main.tf, lambda/detector.py	Auxílio na geração de código
+simulador/, bridge/, analytics/, requirements.txt	Auxílio na geração de código
+.gitignore, .env.example	Auxílio na elaboração do conteúdo
+README.md, docs/ADR-001-pipeline.md	Auxílio na elaboração do texto
+Relatório (Partes A e B)	Elaborado integralmente por Artur, sem geração de respostas por IA
+Execução	Orientações passo a passo e auxílio na correção de comandos
+Screencast	Auxílio nos cortes, legendas e montagem
+Execução e validação manual
 
+Artur: Executei o pipeline no meu próprio computador e realizei pessoalmente a conferência dos seguintes itens:
 
+Inicialização e funcionamento dos containers.
+Execução do terraform apply.
+Publicação e recebimento de mensagens MQTT.
+Geração e armazenamento de arquivos no MinIO.
+Consultas utilizando DuckDB.
+Funcionamento dos alertas do P924.
+Teste da alteração do limite de 120 para 110.
+Execução do teardown e encerramento da infraestrutura.
 
-Maua · oferente FitClub · paciente anomalo P924. Dados sinteticos.
+Também fui responsável pela gravação do vídeo de demonstração, pela captura dos prints utilizados como evidências e pela elaboração integral do relatório (Partes A e B).
 
-## Como rodar
-Precisa de Docker, Terraform, Python 3.10+, DuckDB CLI e openssl.
-
-    ./scripts/up.sh
-    terraform -chdir=terraform init
-    terraform -chdir=terraform apply
-    python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt
-
-Em 3 terminais (em cada um: `. .venv/bin/activate; set -a; . ./.env; set +a`):
-
-    python bridge/bridge_frio.py
-    python bridge/bridge_quente.py
-    python simulador/simulador.py
-
-Evidencias:
-
-    docker compose exec localstack awslocal logs filter-log-events --log-group-name /aws/lambda/clinsense_detector --query 'events[].message' --output text | grep ALERTA | tail -8
-    docker compose exec localstack awslocal dynamodb scan --table-name clinsense_alertas --max-items 5
-    ./analytics/consulta.sh
-
-Mudar o limite: `terraform -chdir=terraform apply -var bpm_max=110`
-Encerrar: `./scripts/down.sh`
-
-## Log imutavel para replay
-O papel de log para reprocessamento e do object store (MinIO, JSON cru particionado por hora),
-onde so adicionamos arquivos. Se o detector mudar, relemos os ultimos 6 meses dali.
-O DynamoDB Streams guarda so 24 h, entao nao serve. Obs.: no lab nao ha Object Lock,
-entao a imutabilidade e por convencao, e o volume e apagado no teardown.
-
-## Diferencas em relacao ao enunciado
-- LocalStack fixado em 4.12.0 (a tag latest passou a exigir token).
-- MinIO pelo fork pgsty/silo (imagem minio/minio removida do Docker Hub).
-- O Firehose local grava no S3 do LocalStack; a bridge fria copia para o MinIO particionado.
-
-## Nota de autoria
-"Usamos o Claude como apoio na criação. A execução e a revisão foram feitas manualmente por mim, Artur Marcolino."
+Bruno: Contribuiu para o desenvolvimento do projeto, participando de atividades realizadas em conjunto.
